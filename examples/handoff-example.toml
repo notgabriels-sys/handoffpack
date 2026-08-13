@@ -1,0 +1,21 @@
+# Fictional example only. Replace every field and asset with the current,
+# independently checked project inventory before building a real package.
+
+[delivery]
+title = "Fictional audio and artwork handoff"
+requirements_basis = "Provisional local package plan - confirm with recipient."
+
+[archive]
+filename = "fictional-handoff-v1.zip"
+
+[[assets]]
+id = "master-file"
+source = "assets/example-master.txt"
+destination = "audio/example-master.txt"
+description = "Fictional master placeholder for package verification."
+
+[[assets]]
+id = "artwork-file"
+source = "assets/example-artwork.txt"
+destination = "artwork/example-artwork.txt"
+description = "Fictional artwork placeholder for package verification."
