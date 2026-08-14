@@ -64,6 +64,7 @@ package.
 
 ```bash
 cp examples/handoff-example.toml my-handoff.toml
+handoffpack --version
 handoffpack check my-handoff.toml
 handoffpack check my-handoff.toml --json
 handoffpack build my-handoff.toml --output ./delivery/handoff-v1
@@ -118,7 +119,8 @@ HANDOFF_NOTE.md
 PACKAGE_MANIFEST.json
 ```
 
-The internal package manifest contains only portable filenames, asset
+The external manifest identifies the Handoffpack tool version. The internal
+package manifest contains only portable filenames, asset
 descriptions, archive destinations, byte counts, and hashes. Neither manifest
 records host absolute paths. The external manifest records the newly generated
 archive’s SHA-256 hash and its local re-open-verification result.
@@ -130,7 +132,10 @@ are package evidence, not direct `sha256sum -c` filesystem targets.
 ## Development
 
 ```bash
+uv sync --locked --all-extras --dev
 uv run pytest
+uv run ruff check .
+uv run ruff format --check .
 uv build
 ```
 

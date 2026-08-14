@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
+from ._version import __version__
 from .check import HandoffCheck, asset_to_dict
-from .models import AssetMeasurement, HandoffContract, PACKAGE_STATUS
+from .models import PACKAGE_STATUS, AssetMeasurement, HandoffContract
 
 
 def render_handoff_note(contract: HandoffContract, assets: tuple[AssetMeasurement, ...]) -> str:
@@ -15,8 +15,9 @@ def render_handoff_note(contract: HandoffContract, assets: tuple[AssetMeasuremen
         "",
         f"**{PACKAGE_STATUS}**",
         "",
-        "This archive was built from explicitly declared local source files and verified by reopening "
-        "the just-created ZIP. It does not prove source/session correctness, content approval, transfer, "
+        "This archive was built from explicitly declared local source files and verified "
+        "by reopening the just-created ZIP. It does not prove source/session correctness, "
+        "content approval, transfer, "
         "recipient receipt, or acceptance.",
         "",
         "## Declared delivery basis",
@@ -42,9 +43,12 @@ def render_handoff_note(contract: HandoffContract, assets: tuple[AssetMeasuremen
             "## Before any manual transfer",
             "",
             "- Recheck every source file against the current project and recipient brief.",
-            "- Confirm the intended recipient, contact permissions, transfer method, and any encryption requirement.",
-            "- Verify any recipient-specific technical, naming, metadata, legal, or rights requirements separately.",
-            "- Record actual transfer, receipt, and acceptance outside this local package evidence.",
+            "- Confirm the intended recipient, contact permissions, transfer method, "
+            "and any encryption requirement.",
+            "- Verify any recipient-specific technical, naming, metadata, legal, "
+            "or rights requirements separately.",
+            "- Record actual transfer, receipt, and acceptance outside this local "
+            "package evidence.",
             "",
         ]
     )
@@ -79,7 +83,8 @@ def render_report(check: HandoffCheck, archive_sha256: str, archive_size: int) -
         f"- **Archive SHA-256:** `{archive_sha256}`",
         "- **Archive reopened and verified locally: yes**",
         "",
-        "The ZIP listing was checked exactly, CRC-tested, and each archived declared asset was read "
+        "The ZIP listing was checked exactly, CRC-tested, and each archived declared "
+        "asset was read "
         "and compared with its just-measured local source hash and byte count.",
         "",
         "## Declared sources included",
@@ -99,8 +104,10 @@ def render_report(check: HandoffCheck, archive_sha256: str, archive_size: int) -
             "",
             "## Still unverified",
             "",
-            "- Correct source/session, revision, content, technical QC, metadata, rights, and recipient requirements.",
-            "- Password/encryption, transfer, recipient receipt, extraction, acceptance, platform processing, publication, or public access.",
+            "- Correct source/session, revision, content, technical QC, metadata, rights, "
+            "and recipient requirements.",
+            "- Password/encryption, transfer, recipient receipt, extraction, acceptance, "
+            "platform processing, publication, or public access.",
             "- This local archive check does not prove transfer, recipient receipt, or acceptance.",
             "",
         ]
@@ -115,6 +122,8 @@ def render_external_manifest(
     assert contract is not None
     manifest = {
         "format": "handoffpack-manifest/v1",
+        "tool": "handoffpack",
+        "tool_version": __version__,
         "status": PACKAGE_STATUS,
         "contract_source": {"filename": contract.source.name, "sha256": contract_sha256},
         "delivery": {
@@ -136,7 +145,8 @@ def render_checksums(
     contract: HandoffContract, assets: tuple[AssetMeasurement, ...], archive_sha256: str
 ) -> str:
     lines = [
-        "# Archive SHA-256, then source-byte hashes keyed to their destinations inside the archive.",
+        "# Archive SHA-256, then source-byte hashes keyed to their destinations "
+        "inside the archive.",
         f"{archive_sha256}  {contract.archive.filename}",
     ]
     lines.extend(f"{asset.sha256}  archive:{asset.declaration.destination}" for asset in assets)

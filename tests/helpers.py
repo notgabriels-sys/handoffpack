@@ -2,8 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-
-VALID_CONTRACT = '''
+VALID_CONTRACT = """
 [delivery]
 title = "Fictional audio and artwork handoff"
 requirements_basis = "Provisional local package plan - confirm with recipient."
@@ -22,7 +21,7 @@ id = "artwork-file"
 source = "assets/example-artwork.txt"
 destination = "artwork/example-artwork.txt"
 description = "Fictional artwork placeholder for package verification."
-'''.lstrip()
+""".lstrip()
 
 
 def write_contract(root: Path, content: str = VALID_CONTRACT) -> Path:

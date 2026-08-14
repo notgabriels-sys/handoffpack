@@ -1,10 +1,10 @@
 from __future__ import annotations
 
+import re
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-import re
 from typing import Any
-import tomllib
 
 from .models import ArchiveSpec, AssetDeclaration, Delivery, HandoffContract
 
@@ -23,9 +23,7 @@ class ContractValidationReport:
 
 
 _ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-_RESERVED_ARCHIVE_DESTINATIONS = frozenset(
-    {"handoff_note.md", "package_manifest.json"}
-)
+_RESERVED_ARCHIVE_DESTINATIONS = frozenset({"handoff_note.md", "package_manifest.json"})
 
 
 def load_contract(source: str | Path) -> HandoffContract:
@@ -48,9 +46,7 @@ def load_contract(source: str | Path) -> HandoffContract:
         source=path,
         delivery=Delivery(
             title=_required_string(delivery, "title", "delivery"),
-            requirements_basis=_required_string(
-                delivery, "requirements_basis", "delivery"
-            ),
+            requirements_basis=_required_string(delivery, "requirements_basis", "delivery"),
         ),
         archive=ArchiveSpec(filename=_required_string(archive, "filename", "archive")),
         assets=tuple(

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from handoffpack.cli import main
 
 from .helpers import VALID_CONTRACT, write_contract, write_valid_assets, write_valid_project
@@ -24,7 +26,9 @@ def test_check_command_prints_human_and_json_reports(tmp_path, capsys):
 def test_check_command_returns_nonzero_for_invalid_source(tmp_path, capsys):
     root = tmp_path / "project"
     write_valid_assets(root)
-    contract = write_contract(root, VALID_CONTRACT.replace("assets/example-master.txt", "assets/missing.txt"))
+    contract = write_contract(
+        root, VALID_CONTRACT.replace("assets/example-master.txt", "assets/missing.txt")
+    )
 
     assert main(["check", str(contract)]) == 1
     output = capsys.readouterr().out
@@ -40,3 +44,13 @@ def test_build_command_creates_local_package(tmp_path, capsys):
     message = capsys.readouterr().out
     assert "Built Handoffpack archive" in message
     assert (output / "manifest.json").is_file()
+
+
+def test_cli_reports_the_installed_tool_version(capsys):
+    """An orchestrator must be able to reject an unsupported Handoffpack executable."""
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--version"])
+
+    captured = capsys.readouterr()
+    assert exit_info.value.code == 0
+    assert captured.out == "handoffpack 0.1.0\n"

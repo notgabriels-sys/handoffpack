@@ -24,7 +24,7 @@ classifiers = [
 handoffpack = "handoffpack.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["build>=1.2", "pytest>=8.0", "ruff>=0.12"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/handoffpack"]
@@ -32,3 +32,10 @@ packages = ["src/handoffpack"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
