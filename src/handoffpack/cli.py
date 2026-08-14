@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
+from ._version import __version__
 from .build import BuildError, build_package
 from .check import check_handoff
+from .models import PACKAGE_STATUS
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -37,7 +39,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"ERROR: {error}")
             return 1
         print(f"Built Handoffpack archive: {result.archive_path}")
-        print("Status: PACKAGED LOCALLY - SOURCE, TRANSFER, RECEIPT, AND ACCEPTANCE STATUS UNVERIFIED.")
+        print(f"Status: {PACKAGE_STATUS}.")
         return 0
 
     parser.error(f"unsupported command: {arguments.command}")
@@ -49,9 +51,12 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="handoffpack",
         description="Build a locally verified ZIP from a declared contained-file inventory.",
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    check_parser = subparsers.add_parser("check", help="validate a local handoff contract and sources")
+    check_parser = subparsers.add_parser(
+        "check", help="validate a local handoff contract and sources"
+    )
     check_parser.add_argument("contract", type=Path, help="path to a Handoffpack TOML file")
     check_parser.add_argument("--json", action="store_true", help="print a machine-readable report")
 

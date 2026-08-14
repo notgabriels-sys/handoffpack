@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
 import json
 import os
-from pathlib import Path
 import shutil
 import tempfile
 import zipfile
+from dataclasses import dataclass
+from pathlib import Path
 
-from .check import HandoffCheck, check_handoff
+from .check import check_handoff
 from .models import AssetMeasurement, HandoffContract
 from .render import (
     render_checksums,
@@ -85,7 +85,9 @@ def _write_archive(
     with zipfile.ZipFile(
         archive_path, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
     ) as archive:
-        _write_bytes(archive, "HANDOFF_NOTE.md", render_handoff_note(contract, assets).encode("utf-8"))
+        _write_bytes(
+            archive, "HANDOFF_NOTE.md", render_handoff_note(contract, assets).encode("utf-8")
+        )
         _write_bytes(
             archive,
             "PACKAGE_MANIFEST.json",
@@ -105,7 +107,9 @@ def _verify_archive(
         with zipfile.ZipFile(archive_path, mode="r") as archive:
             names = archive.namelist()
             if names != expected_names or len(names) != len(set(names)):
-                raise BuildError("generated ZIP listing did not match the declared package inventory")
+                raise BuildError(
+                    "generated ZIP listing did not match the declared package inventory"
+                )
             bad_member = archive.testzip()
             if bad_member is not None:
                 raise BuildError(f"generated ZIP failed CRC verification at: {bad_member}")
@@ -158,7 +162,10 @@ def _write_bytes(archive: zipfile.ZipFile, name: str, payload: bytes) -> None:
 
 def _write_source(archive: zipfile.ZipFile, name: str, source: Path) -> None:
     info = _zip_info(name)
-    with source.open("rb") as input_handle, archive.open(info, mode="w", force_zip64=True) as output_handle:
+    with (
+        source.open("rb") as input_handle,
+        archive.open(info, mode="w", force_zip64=True) as output_handle,
+    ):
         shutil.copyfileobj(input_handle, output_handle, length=1024 * 1024)
 
 

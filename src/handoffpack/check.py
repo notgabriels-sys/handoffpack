@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from .contract import ContractFormatError, load_contract, validate_contract
-from .models import AssetMeasurement, HandoffContract, PACKAGE_STATUS
+from .models import PACKAGE_STATUS, AssetMeasurement, HandoffContract
 
 
 @dataclass(frozen=True)
@@ -82,9 +82,7 @@ def check_handoff(contract_source: str | Path) -> HandoffCheck:
 
         existing_source = seen_sources.get(resolved)
         if existing_source is not None:
-            errors.append(
-                f"{prefix}.source duplicates assets[{existing_source}] after resolution"
-            )
+            errors.append(f"{prefix}.source duplicates assets[{existing_source}] after resolution")
             continue
         seen_sources[resolved] = index
 

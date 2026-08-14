@@ -64,7 +64,7 @@ def test_validate_contract_rejects_unsafe_names_and_duplicate_destinations(tmp_p
 
 
 def test_load_contract_explains_malformed_toml(tmp_path):
-    source = write_contract(tmp_path / "project", "[delivery\ntitle = \"Broken\"\n")
+    source = write_contract(tmp_path / "project", '[delivery\ntitle = "Broken"\n')
 
     try:
         load_contract(source)
