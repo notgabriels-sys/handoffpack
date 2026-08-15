@@ -44,14 +44,27 @@ def test_render_handoff_evidence_html_shows_measured_local_archive_facts() -> No
     assert evidence.count("a" * 64) >= 2
     assert "does not prove transfer, recipient receipt, or acceptance" in evidence
 
+
 def test_render_handoff_evidence_html_escapes_all_dynamic_contract_and_asset_values() -> None:
     evidence = render_handoff_evidence_html(hostile_check, "b" * 64, 5)
     parser = _HTMLAudit()
     parser.feed(evidence)
 
     assert "&lt;script&gt;" in evidence
-    assert not {"script", "img", "iframe", "object", "embed", "link", "base", "form", "a"}.intersection(parser.tags)
-    assert not {"src", "href", "onerror", "onclick"}.intersection(name for name, _ in parser.attributes)
+    assert not {
+        "script",
+        "img",
+        "iframe",
+        "object",
+        "embed",
+        "link",
+        "base",
+        "form",
+        "a",
+    }.intersection(parser.tags)
+    assert not {"src", "href", "onerror", "onclick"}.intersection(
+        name for name, _ in parser.attributes
+    )
 ```
 
 - [ ] **Step 2: Update build/CLI output expectations before implementation**
@@ -116,6 +129,7 @@ def render_handoff_evidence_html(
             "</body></html>",
         )
     )
+
 
 def _html(value: object) -> str:
     return html.escape(str(value), quote=True)

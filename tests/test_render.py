@@ -5,12 +5,12 @@ from pathlib import Path
 
 from handoffpack.check import HandoffCheck, check_handoff
 from handoffpack.models import (
+    PACKAGE_STATUS,
     ArchiveSpec,
     AssetDeclaration,
     AssetMeasurement,
     Delivery,
     HandoffContract,
-    PACKAGE_STATUS,
 )
 from handoffpack.render import render_handoff_evidence_html
 
@@ -84,12 +84,12 @@ def test_render_handoff_evidence_html_escapes_dynamic_contract_and_asset_values(
 def _hostile_check() -> HandoffCheck:
     asset = AssetMeasurement(
         declaration=AssetDeclaration(
-            id='master-<img src=x onerror=alert(1)>',
+            id="master-<img src=x onerror=alert(1)>",
             source="ignored-source",
             destination="audio/<iframe src=https://example.invalid></iframe>.wav",
             description='Description <a href="https://example.invalid">unsafe</a>',
         ),
-        source_path=Path('/private/hostile-<img src=x onerror=alert(1)>.wav'),
+        source_path=Path("/private/hostile-<img src=x onerror=alert(1)>.wav"),
         byte_size=5,
         sha256="c" * 64,
     )
