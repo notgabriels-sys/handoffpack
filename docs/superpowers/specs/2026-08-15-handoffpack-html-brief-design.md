@@ -1,6 +1,6 @@
 # Handoffpack HTML Evidence Brief design
 
-**Date:** 2026-08-15  
+**Date:** 2026-08-15
 **Status:** Approved for autonomous implementation
 
 ## Decision
@@ -65,4 +65,3 @@ artifact, not a package member.
 look like active markup. Existing build and CLI tests will assert the output
 file exists and does not affect archive contents. The README will list the new
 artifact and its strict evidence boundary.
-
