@@ -22,9 +22,17 @@ def test_build_creates_reopened_verified_archive_without_mutating_sources(tmp_pa
     result = build_package(contract, output)
 
     assert result.output_dir == output
+    assert [path.name for path in result.files] == [
+        "fictional-handoff-v1.zip",
+        "HANDOFFPACK_REPORT.md",
+        "HANDOFF_EVIDENCE.html",
+        "checksums.sha256",
+        "manifest.json",
+    ]
     archive = output / "fictional-handoff-v1.zip"
     assert archive.is_file()
     assert (output / "HANDOFFPACK_REPORT.md").is_file()
+    assert (output / "HANDOFF_EVIDENCE.html").is_file()
     assert (output / "checksums.sha256").is_file()
     assert (output / "manifest.json").is_file()
     assert {key: path.read_bytes() for key, path in assets.items()} == before
@@ -37,6 +45,7 @@ def test_build_creates_reopened_verified_archive_without_mutating_sources(tmp_pa
             "audio/example-master.txt",
             "artwork/example-artwork.txt",
         ]
+        assert "HANDOFF_EVIDENCE.html" not in bundle.namelist()
         internal = json.loads(bundle.read("PACKAGE_MANIFEST.json"))
         assert internal["format"] == "handoffpack-package-manifest/v1"
         assert "/" not in internal["assets"][0]["source_filename"]
@@ -46,6 +55,11 @@ def test_build_creates_reopened_verified_archive_without_mutating_sources(tmp_pa
     assert "PACKAGED LOCALLY" in report
     assert "Archive reopened and verified locally: yes" in report
     assert "does not prove transfer, recipient receipt, or acceptance" in report
+
+    evidence = (output / "HANDOFF_EVIDENCE.html").read_text(encoding="utf-8")
+    assert "PACKAGED LOCALLY" in evidence
+    assert "Archive reopened and verified locally: yes" in evidence
+    assert str(root) not in evidence
 
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["format"] == "handoffpack-manifest/v1"
