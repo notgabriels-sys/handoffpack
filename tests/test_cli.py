@@ -43,6 +43,7 @@ def test_build_command_creates_local_package(tmp_path, capsys):
     assert main(["build", str(contract), "--output", str(output)]) == 0
     message = capsys.readouterr().out
     assert "Built Handoffpack archive" in message
+    assert (output / "HANDOFF_EVIDENCE.html").is_file()
     assert (output / "manifest.json").is_file()
 
 

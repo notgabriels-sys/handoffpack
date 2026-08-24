@@ -108,6 +108,7 @@ it as approval.
 handoff-v1/
 ├── project-handoff-v1.zip
 ├── HANDOFFPACK_REPORT.md
+├── HANDOFF_EVIDENCE.html
 ├── checksums.sha256
 └── manifest.json
 ```
@@ -120,10 +121,16 @@ PACKAGE_MANIFEST.json
 ```
 
 The external manifest identifies the Handoffpack tool version. The internal
-package manifest contains only portable filenames, asset
-descriptions, archive destinations, byte counts, and hashes. Neither manifest
-records host absolute paths. The external manifest records the newly generated
-archive’s SHA-256 hash and its local re-open-verification result.
+package manifest contains only portable filenames, asset descriptions, archive
+destinations, byte counts, and hashes. Neither manifest records host absolute
+paths. The external manifest records the newly generated archive’s SHA-256 hash
+and its local re-open-verification result.
+
+`HANDOFF_EVIDENCE.html` is a self-contained, static browser brief based on the
+same local measurements. It is deliberately outside the ZIP so it does not
+change the package listing or archive checksum. It helps someone review what
+was packaged and what was locally verified, but it does not prove a transfer,
+recipient receipt, extraction, acceptance, or any platform state.
 
 `checksums.sha256` records the archive checksum and per-asset hashes with
 `archive:` prefixes for the internal destinations. Those prefixed asset entries

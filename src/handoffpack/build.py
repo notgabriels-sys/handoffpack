@@ -16,6 +16,7 @@ from .models import AssetMeasurement, HandoffContract
 from .render import (
     render_checksums,
     render_external_manifest,
+    render_handoff_evidence_html,
     render_handoff_note,
     render_package_manifest,
     render_report,
@@ -58,6 +59,10 @@ def build_package(contract_source: str | Path, output_dir: str | Path) -> BuildR
             render_report(check, archive_sha256, archive_size),
         )
         _write_text(
+            temporary / "HANDOFF_EVIDENCE.html",
+            render_handoff_evidence_html(check, archive_sha256, archive_size),
+        )
+        _write_text(
             temporary / "checksums.sha256",
             render_checksums(check.contract, check.assets, archive_sha256),
         )
@@ -73,6 +78,7 @@ def build_package(contract_source: str | Path, output_dir: str | Path) -> BuildR
     files = (
         output / check.contract.archive.filename,
         output / "HANDOFFPACK_REPORT.md",
+        output / "HANDOFF_EVIDENCE.html",
         output / "checksums.sha256",
         output / "manifest.json",
     )
